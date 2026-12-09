@@ -1,11 +1,135 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Campus Marketplace</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/homepage.css') }}">
 </head>
+
 <body>
-    
+
+    <header>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace Logo">
+            <h1>Campus Marketplace</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/Browse">Browse Listings</a></li>
+                <li><a href="/how-it-works">How It Works</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-buttons">
+            <a href="/login" class="btn">Login</a>
+            <a href="/register" class="btn">Register</a>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="intro">
+
+            <h2>Find what you need. Sell what you don't.</h2>
+
+            <p>Buy, sell and swap with students on your campus.</p>
+
+        </section>
+
+        <section class="hero-banner">
+
+            <h2>Your Campus Marketplace, All in One Place</h2>
+
+            <p>Discover affordable second-hand items from fellow students.</p>
+
+            <form class="search-bar">
+
+                <input type="text" placeholder="Search for textbooks, electronics, furniture...">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+            <a href="/Browse" class="btn btn-browse">Browse Items</a>
+
+        </section>
+
+        <section class="categories">
+
+            <h2>Browse by Category</h2>
+
+            <div class="category-container">
+
+                <div class="item1">
+                    <h3>Textbooks</h3>
+                    <p>Books and study materials</p>
+                </div>
+
+                <div class="item2">
+                    <h3>Electronics</h3>
+                    <p>Devices and accessories</p>
+                </div>
+
+                <div class="item3">
+                    <h3>Furniture</h3>
+                    <p>Room and home items</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="recent-listings">
+
+            <h2>Recently Added Listings</h2>
+
+            <div class="products-container">
+
+                {% if listings %}
+
+                    {% for listing in listings %}
+
+                        <div class="product-card">
+
+                            <img src="{{ url_for('static', filename=listing.image) }}" alt="{{ listing.title }}">
+
+                            <h3>{{ listing.title }}</h3>
+
+                            <p>R{{ listing.price }}</p>
+
+                            <p>{{ listing.condition }}</p>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="no-listings">No listings yet. Come back soon!</p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Campus Marketplace. All rights reserved.</p>
+        </div>
+
+    </footer>
+
 </body>
 </html>
