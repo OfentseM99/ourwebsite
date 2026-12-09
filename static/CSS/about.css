@@ -1,0 +1,174 @@
+
+body {
+    margin: 0;
+    background-color: #FFF1E0;
+    color: #333;
+    font-family: 'Nunito', sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 35px;
+    background-color: white;
+    min-height: 75px;
+    border-bottom: 1px solid #F0D8BE;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #E47200;
+    font-size: 22px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E47200;
+}
+
+.about-hero {
+    text-align: center;
+    padding: 65px 20px;
+    background-color: #FFE5C7;
+}
+
+.about-hero h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 38px;
+    color: #E47200;
+}
+
+.about-hero p {
+    font-size: 17px;
+    color: #555;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 45px 35px;
+}
+
+.about-card {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #F0D8BE;
+    border-radius: 12px;
+}
+
+.about-card h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #E47200;
+    font-size: 23px;
+}
+
+.about-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.about-bottom {
+    text-align: center;
+    padding: 35px 20px 50px;
+}
+
+.about-bottom h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #C96100;
+    font-size: 27px;
+}
+
+.about-bottom p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.about-button {
+    display: inline-block;
+    background-color: #E47200;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.about-button:hover {
+    background-color: #C96100;
+}
+
+footer {
+    background-color: #C57000;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+@media (max-width: 900px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        padding: 10px 15px;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .logo h2 {
+        font-size: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px 0;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .about-hero h1 {
+        font-size: 29px;
+    }
+
+    .about-content {
+        padding: 25px 15px;
+    }
+}

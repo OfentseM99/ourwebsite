@@ -5,9 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login - Student Page</title>
+    <title>Campus Marketplace - Login</title>
 
-  
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/login.css') }}">
 </head>
@@ -15,57 +16,62 @@
 <body>
 
     <header>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace logo">
+            <h2>Campus Marketplace</h2>
+        </div>
+
         <nav>
             <a href="/">Home</a>
-            <a href="/listings">Browse Listings</a>
-            <a href="/how-it-works">how it works</a>
+            <a href="/browse">Browse Listings</a>
             <a href="/login">Login</a>
             <a href="/register">Register</a>
         </nav>
-    </header>
 
+    </header>
 
     <main>
 
-        <h2>Student Login</h2>
+        <section class="welcome">
+            <h1>Welcome back</h1>
+            <p>Log in to browse listings and connect with student sellers.</p>
+        </section>
 
-        <p>Login to browse listings and connect with student sellers.</p>
+        <div class="login-container">
 
-        <form action="#" method="POST">
+            <form>
 
-            <table>
-                <tr>
-                    <td>
-                      
-                        <label for="studentEmail">Student Email</label>
-                    </td>
-                    <td>
-                        <input type="email" id="studentEmail" name="studentEmail"
-                        placeholder="Enter your student email" required>
-                    </td>
-                </tr>
+                <div class="form-group">
+                    <label for="email">Student email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your student email"
+                        required>
+                </div>
 
-                <tr>
-                    <td>
-                        <label for="studentPassword">Student Password</label>
-                    </td>
-                    <td>
-                        <input type="password" id="studentPassword" name="studentPassword"
-                        placeholder="Enter your password" required>
-                    </td>
-                </tr>
-            </table>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required>
+                </div>
 
-           
-            <button type="submit">Login</button>
+                <button type="submit">Log in</button>
 
-        </form>
+                <p class="extra-links">
+                    <a href="#">Forgot password?</a>
+                    |
+                    New here?
+                    <a href="/register">Create an account</a>
+                </p>
 
+            </form>
 
-        <p>
-            <a href="#">Forgot Password?</a>
-            <a href="/register">New here? Create an account</a>
-        </p>
+        </div>
 
     </main>
 

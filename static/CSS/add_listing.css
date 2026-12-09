@@ -1,0 +1,197 @@
+
+body {
+    background-color: #FFF1E0;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 35px;
+    background-color: white;
+    min-height: 75px;
+    box-sizing: border-box;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    color: #E47200;
+    margin: 0;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: #E47200;
+}
+
+/* Page Heading */
+.page-heading {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+.page-heading h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: #E47200;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #555;
+    font-size: 15px;
+}
+
+/* Form */
+.form-section {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.listing-form {
+    background-color: white;
+    width: 100%;
+    max-width: 600px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #E5CDB5;
+    border-radius: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #E47200;
+}
+
+/* Buttons */
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.submit-button,
+.cancel-button {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.submit-button {
+    background-color: #E47200;
+    color: white;
+}
+
+.submit-button:hover {
+    background-color: #C96100;
+}
+
+.cancel-button {
+    background-color: #F0E5DA;
+    color: #333;
+}
+
+.cancel-button:hover {
+    background-color: #E5D3C0;
+}
+
+/* Smaller Screens */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .logo h2 {
+        font-size: 20px;
+    }
+
+    .listing-form {
+        padding: 22px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+}

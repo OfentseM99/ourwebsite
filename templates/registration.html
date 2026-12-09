@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Marketplace - Register</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/registration.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace logo">
+            <h2>Campus Marketplace</h2>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/browse">Browse Listings</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h1>Create your account</h1>
+            <p>Join your campus marketplace and start buying and selling with other students.</p>
+        </section>
+
+        <div class="registration-container">
+
+            <form method="POST" action="/register">
+
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Student email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your student email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm password</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm_password"
+                        placeholder="Enter your password again"
+                        required>
+                </div>
+
+                <button type="submit">Create Account</button>
+
+                <p class="extra-links">
+                    Already have an account?
+                    <a href="/login">Log in</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

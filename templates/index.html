@@ -7,6 +7,8 @@
 
     <title>Campus Marketplace</title>
 
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/homepage.css') }}">
 </head>
@@ -21,11 +23,10 @@
         </div>
 
         <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/Browse">Browse Listings</a></li>
-                <li><a href="/how-it-works">How It Works</a></li>
-            </ul>
+            <a href="/" class="active">Home</a>
+            <a href="/browse">Browse Listings</a>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>
         </nav>
 
         <div class="header-buttons">
@@ -38,11 +39,8 @@
     <main>
 
         <section class="intro">
-
             <h2>Find what you need. Sell what you don't.</h2>
-
             <p>Buy, sell and swap with students on your campus.</p>
-
         </section>
 
         <section class="hero-banner">
@@ -51,15 +49,12 @@
 
             <p>Discover affordable second-hand items from fellow students.</p>
 
-            <form class="search-bar">
-
-                <input type="text" placeholder="Search for textbooks, electronics, furniture...">
-
+            <form class="search-bar" action="/browse" method="GET">
+                <input type="text" name="search" placeholder="Search for textbooks, electronics, furniture...">
                 <button type="submit">Search</button>
-
             </form>
 
-            <a href="/Browse" class="btn btn-browse">Browse Items</a>
+            <a href="/browse" class="btn btn-browse">Browse Items</a>
 
         </section>
 
@@ -128,7 +123,6 @@
         <div class="footer-bottom">
             <p>&copy; 2026 Campus Marketplace. All rights reserved.</p>
         </div>
-
     </footer>
 
 </body>

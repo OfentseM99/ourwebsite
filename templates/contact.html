@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Campus Marketplace</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/contact.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace Logo">
+        <h2>Campus Marketplace</h2>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/browse">Browse Listings</a>
+        <a href="/about">About Us</a>
+        <a href="/contact" class="active">Contact Us</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="contact-heading">
+        <h1>Contact Us</h1>
+        <p>Have a question or need assistance? Send a message to our administrators.</p>
+    </section>
+
+    <section class="contact-container">
+
+        <div class="contact-info">
+            <h2>How Can We Help?</h2>
+
+            <p>
+                If you have questions about your account, listings or the
+                marketplace, you can contact our administrators using the
+                form on this page.
+            </p>
+
+            <p>
+                Our administrators are responsible for reviewing messages
+                and assisting students with marketplace-related enquiries.
+            </p>
+        </div>
+
+        <div class="contact-form">
+
+            <h2>Send Us a Message</h2>
+
+            <form method="POST" action="/contact">
+
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Campus Marketplace. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

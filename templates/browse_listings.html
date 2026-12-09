@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Listings | Campus Marketplace</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/browse_listings.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace logo">
+            <h2>Campus Marketplace</h2>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/browse">Browse Listings</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+            <h1>Browse Listings</h1>
+            <p>Discover affordable items from students on your campus.</p>
+        </section>
+
+        <section class="search-section">
+
+            <form class="search-bar" method="GET" action="/browse">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search for textbooks, electronics, furniture..."
+                    value="{{ request.args.get('search', '') }}">
+
+                <button type="submit">Search</button>
+            </form>
+
+        </section>
+
+        <section class="category-section">
+
+            <h2>Browse Categories</h2>
+
+            <div class="category-menu">
+
+                <button class="menu-button" type="button" onclick="toggleCategories()">
+                    <span class="menu-icon">☰</span>
+                    Categories
+                </button>
+
+                <div class="category-dropdown" id="categoryDropdown">
+
+                    <a href="/browse">All Items</a>
+                    <a href="/browse?category=Textbooks">Textbooks</a>
+                    <a href="/browse?category=Electronics">Electronics</a>
+                    <a href="/browse?category=Furniture">Furniture</a>
+                    <a href="/browse?category=Other">Other</a>
+
+                </div>
+
+            </div>
+
+            {% if selected_category %}
+                <p class="selected-category">
+                    Showing category: {{ selected_category }}
+                </p>
+            {% else %}
+                <p class="selected-category">Showing all categories</p>
+            {% endif %}
+
+        </section>
+
+        <section class="listings-section">
+
+            <h2>Available Items</h2>
+
+            <div class="products-container">
+
+                {% if listings %}
+
+                    {% for listing in listings %}
+
+                        <div class="product-card">
+
+                            <img
+                                src="{{ url_for('static', filename=listing.image) }}"
+                                alt="{{ listing.title }}">
+
+                            <div class="product-info">
+
+                                <h3>{{ listing.title }}</h3>
+
+                                <p class="price">R{{ listing.price }}</p>
+
+                                <p class="condition">{{ listing.condition }}</p>
+
+                                <a href="/listing/{{ listing.id }}" class="view-button">
+                                    View Details
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="no-listings">No Available Items</p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Campus Marketplace. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleCategories() {
+            var dropdown = document.getElementById("categoryDropdown");
+
+            if (dropdown.style.display === "block") {
+                dropdown.style.display = "none";
+            } else {
+                dropdown.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Listing Details | Campus Marketplace</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/listing_details.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace logo">
+            <h2>Campus Marketplace</h2>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/browse">Browse Listings</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <a href="/browse" class="back-button">Back to Browse Listings</a>
+
+        <h1>Listing Details</h1>
+
+        {% if listing %}
+
+            <div class="details-container">
+
+                <div class="item-image">
+                    <img
+                        src="{{ url_for('static', filename=listing.image) }}"
+                        alt="{{ listing.title }}">
+                </div>
+
+                <div class="item-information">
+
+                    <h2>{{ listing.title }}</h2>
+
+                    <p class="price">R{{ listing.price }}</p>
+
+                    <p class="condition">
+                        Condition: {{ listing.condition }}
+                    </p>
+
+                    <div class="description">
+                        <h3>Item Description</h3>
+                        <p>{{ listing.description }}</p>
+                    </div>
+
+                    <div class="seller-information">
+
+                        <h3>Seller Information</h3>
+
+                        <p>{{ listing.seller_name }}</p>
+
+                    </div>
+
+                    <a href="#" class="contact-button">Contact Seller</a>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="no-listing">
+                <h2>Listing Not Available</h2>
+                <p>This item could not be found.</p>
+                <a href="/browse" class="back-button">Browse Listings</a>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>© 2026 Campus Marketplace. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

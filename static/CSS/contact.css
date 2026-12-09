@@ -1,0 +1,189 @@
+
+body {
+    margin: 0;
+    background-color: #FFF1E0;
+    color: #333;
+    font-family: 'Nunito', sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 35px;
+    background-color: white;
+    min-height: 75px;
+    border-bottom: 1px solid #F0D8BE;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #E47200;
+    font-size: 22px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E47200;
+}
+
+.contact-heading {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.contact-heading h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 36px;
+    color: #E47200;
+}
+
+.contact-heading p {
+    color: #555;
+    font-size: 16px;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 30px;
+    max-width: 1050px;
+    margin: 20px auto 50px;
+    padding: 0 25px;
+}
+
+.contact-info,
+.contact-form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #F0D8BE;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #E47200;
+    font-size: 24px;
+}
+
+.contact-info p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    font-weight: 700;
+    font-size: 14px;
+    margin: 12px 0 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 1px solid #E5CDB4;
+    border-radius: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #E47200;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background-color: #E47200;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: #C96100;
+}
+
+footer {
+    background-color: #C57000;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        padding: 10px 15px;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .logo h2 {
+        font-size: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px 0;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+
+    .contact-heading h1 {
+        font-size: 29px;
+    }
+}

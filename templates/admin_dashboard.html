@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Campus Marketplace</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/admin_dashboard.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace Logo">
+        <h2>Campus Marketplace</h2>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/browse">Browse Listings</a>
+        <a href="/admin-dashboard" class="active">Admin Dashboard</a>
+        <a href="/login">Logout</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="welcome-section">
+        <h1>Admin Dashboard</h1>
+        <p>Manage students, listings and reports from one place.</p>
+    </section>
+
+    <section class="statistics">
+
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <p>{{ total_students }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Listings</h3>
+            <p>{{ total_listings }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Active Listings</h3>
+            <p>{{ active_listings }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Reports</h3>
+            <p>{{ pending_reports }}</p>
+        </div>
+
+    </section>
+
+    <section class="management-section">
+
+        <h2>Manage Users</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.Name }}</td>
+                        <td>{{ user.Email }}</td>
+                        <td>{{ user.Role }}</td>
+                        <td>
+                            <form method="POST" action="/admin/delete-user/{{ user.UserID }}"
+                                  onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                <button type="submit" class="delete-button">Delete User</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No users available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="management-section">
+
+        <h2>Manage Listings</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for listing in listings %}
+                    <tr>
+                        <td>{{ listing.Title }}</td>
+                        <td>{{ listing.Category }}</td>
+                        <td>R{{ listing.Price }}</td>
+                        <td>{{ listing.Status }}</td>
+                        <td>
+                            <form method="POST" action="/admin/delete-listing/{{ listing.ListingID }}"
+                                  onsubmit="return confirm('Are you sure you want to delete this listing?');">
+                                <button type="submit" class="delete-button">Delete Listing</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No listings available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="management-section">
+
+        <h2>Manage Reports</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>{{ report.ReportID }}</td>
+                        <td>{{ report.Reason }}</td>
+                        <td>{{ report.Status }}</td>
+                        <td class="action-buttons">
+
+                            {% if report.Status != 'Resolved' %}
+                            <form method="POST" action="/admin/resolve-report/{{ report.ReportID }}">
+                                <button type="submit" class="resolve-button">Resolve</button>
+                            </form>
+                            {% endif %}
+
+                            <form method="POST" action="/admin/delete-report/{{ report.ReportID }}"
+                                  onsubmit="return confirm('Are you sure you want to delete this report?');">
+                                <button type="submit" class="delete-button">Delete</button>
+                            </form>
+
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No reports available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Campus Marketplace. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

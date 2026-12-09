@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Campus Marketplace</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/about.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace Logo">
+        <h2>Campus Marketplace</h2>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/browse">Browse Listings</a>
+        <a href="/about" class="active">About Us</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="about-hero">
+        <h1>About Campus Marketplace</h1>
+        <p>A marketplace created to make buying and selling easier for students.</p>
+    </section>
+
+    <section class="about-content">
+
+        <div class="about-card">
+            <h2>Who We Are</h2>
+            <p>
+                Campus Marketplace is a platform designed for students to buy
+                and sell items within their student community. It provides a
+                convenient place where students can find items they need and
+                advertise items they no longer use.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>Our Mission</h2>
+            <p>
+                Our mission is to make buying and selling between students
+                simple, convenient and accessible. We aim to create a
+                marketplace where students can connect and exchange items.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>How It Works</h2>
+            <p>
+                Students can create an account, browse available listings,
+                search for items and contact sellers. Students can also add
+                their own listings and manage the items they want to sell.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="about-bottom">
+        <h2>Be Part of Our Marketplace</h2>
+        <p>Join Campus Marketplace and connect with other students.</p>
+        <a href="/register" class="about-button">Create an Account</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Campus Marketplace. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | Campus Marketplace</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/dashboard.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <a class="brand" href="/">
+            <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace logo">
+            <span>Campus Marketplace</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/browse">Browse Listings</a>
+            <a href="#">How It Works</a>
+            <a href="/login">Login</a>
+            <a class="button primary" href="/register">Register</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <h1>Student Dashboard</h1>
+
+        <p class="welcome">
+            Welcome back! Here's what's happening in the marketplace.
+        </p>
+
+        <section class="stats" aria-label="Dashboard summary">
+
+            <div class="card">
+                <p class="stat-value">{{ active_listing_count }}</p>
+                <span class="stat-label">Active listings</span>
+            </div>
+
+            <div class="card">
+                <p class="stat-value">Nothing yet</p>
+                <span class="stat-label">Saved items</span>
+            </div>
+
+            <div class="card">
+                <p class="stat-value">Nothing yet</p>
+                <span class="stat-label">Seller rating</span>
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2>Quick actions</h2>
+
+            <div class="actions">
+
+                <div class="card">
+                    <h3>Browse marketplace</h3>
+                    <p>Find textbooks, electronics and more.</p>
+                    <a class="button primary" href="/browse">Browse listings</a>
+                </div>
+
+                <div class="card">
+                    <h3>Sell an item</h3>
+                    <p>Create a listing for something you no longer need.</p>
+                    <a class="button primary" href="#">Add listing</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2>Your recent listings</h2>
+
+            {% if listings %}
+
+                {% for listing in listings %}
+
+                    <div class="listing-row">
+                        <strong>{{ listing.title }}</strong>
+                        <strong>R{{ listing.price }}</strong>
+                        <span class="listing-status">{{ listing.status }}</span>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-state">No listings yet.</p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <strong>Campus Marketplace</strong>
+        <span>A trusted place for students to buy, sell and swap.</span>
+        <span>© 2026</span>
+    </footer>
+
+</body>
+</html>
