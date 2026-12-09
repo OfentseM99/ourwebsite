@@ -1,0 +1,73 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Student Page</title>
+
+  
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/login.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/listings">Browse Listings</a>
+            <a href="/how-it-works">how it works</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <h2>Student Login</h2>
+
+        <p>Login to browse listings and connect with student sellers.</p>
+
+        <form action="#" method="POST">
+
+            <table>
+                <tr>
+                    <td>
+                      
+                        <label for="studentEmail">Student Email</label>
+                    </td>
+                    <td>
+                        <input type="email" id="studentEmail" name="studentEmail"
+                        placeholder="Enter your student email" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="studentPassword">Student Password</label>
+                    </td>
+                    <td>
+                        <input type="password" id="studentPassword" name="studentPassword"
+                        placeholder="Enter your password" required>
+                    </td>
+                </tr>
+            </table>
+
+           
+            <button type="submit">Login</button>
+
+        </form>
+
+
+        <p>
+            <a href="#">Forgot Password?</a>
+            <a href="/register">New here? Create an account</a>
+        </p>
+
+    </main>
+
+</body>
+</html>
