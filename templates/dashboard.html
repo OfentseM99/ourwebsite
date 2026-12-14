@@ -25,8 +25,7 @@
             <a href="/">Home</a>
             <a href="/browse">Browse Listings</a>
             <a href="#">How It Works</a>
-            <a href="/login">Login</a>
-            <a class="button primary" href="/register">Register</a>
+            <a href="/logout">Logout</a>
         </nav>
 
     </header>
@@ -73,7 +72,7 @@
                 <div class="card">
                     <h3>Sell an item</h3>
                     <p>Create a listing for something you no longer need.</p>
-                    <a class="button primary" href="#">Add listing</a>
+                    <a class="button primary" href="/add-listing">Add listing</a>
                 </div>
 
             </div>
@@ -89,9 +88,30 @@
                 {% for listing in listings %}
 
                     <div class="listing-row">
+
+                        {% if listing.image %}
+
+                            <img
+                                src="{{ url_for('static', filename='uploads/' + listing.image) }}"
+                                alt="{{ listing.title }}"
+                                class="listing-image"
+                                style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;"
+                            >
+
+                        {% else %}
+
+                            <span>No image available</span>
+
+                        {% endif %}
+
                         <strong>{{ listing.title }}</strong>
+
                         <strong>R{{ listing.price }}</strong>
-                        <span class="listing-status">{{ listing.status }}</span>
+
+                        <span class="listing-status">
+                            {{ listing.status }}
+                        </span>
+
                     </div>
 
                 {% endfor %}
@@ -109,7 +129,7 @@
     <footer>
         <strong>Campus Marketplace</strong>
         <span>A trusted place for students to buy, sell and swap.</span>
-        <span>© 2026</span>
+        <span>&copy; 2026</span>
     </footer>
 
 </body>

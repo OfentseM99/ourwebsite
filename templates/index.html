@@ -95,13 +95,20 @@
 
                         <div class="product-card">
 
-                            <img src="{{ url_for('static', filename=listing.image) }}" alt="{{ listing.title }}">
+                            {% if listing.image %}
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' + listing.image) }}"
+                                    alt="{{ listing.title }}"
+                                >
+                            {% else %}
+                                <p>No image available</p>
+                            {% endif %}
 
                             <h3>{{ listing.title }}</h3>
 
                             <p>R{{ listing.price }}</p>
 
-                            <p>{{ listing.condition }}</p>
+                            <p>{{ listing.category or 'Other' }}</p>
 
                         </div>
 
@@ -109,7 +116,9 @@
 
                 {% else %}
 
-                    <p class="no-listings">No listings yet. Come back soon!</p>
+                    <p class="no-listings">
+                        No listings yet. Come back soon!
+                    </p>
 
                 {% endif %}
 

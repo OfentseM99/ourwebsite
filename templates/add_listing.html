@@ -16,7 +16,6 @@
 <body>
 
     <header>
-
         <div class="logo">
             <img src="{{ url_for('static', filename='Images/logo.png') }}" alt="Campus Marketplace logo">
             <h2>Campus Marketplace</h2>
@@ -26,9 +25,8 @@
             <a href="/">Home</a>
             <a href="/browse">Browse Listings</a>
             <a href="/dashboard">Dashboard</a>
-            <a href="/login">Logout</a>
+            <a href="/logout">Logout</a>
         </nav>
-
     </header>
 
     <main>
@@ -40,38 +38,43 @@
 
         <section class="form-section">
 
-            <form class="listing-form" method="POST" action="/add-listing" enctype="multipart/form-data">
+            {% if error_message %}
+                <p class="error-message">{{ error_message }}</p>
+            {% endif %}
+
+            {% if success_message %}
+                <p class="success-message">{{ success_message }}</p>
+            {% endif %}
+
+            <form class="listing-form"
+                  method="POST"
+                  action="{{ url_for('add_listing') }}"
+                  enctype="multipart/form-data">
 
                 <div class="form-group">
                     <label for="title">Item Name</label>
-                    <input
-                        type="text"
-                        id="title"
-                        name="title"
-                        placeholder="Enter item name"
-                        required>
+                    <input type="text" id="title" name="title"
+                           placeholder="Enter item name" maxlength="150" required>
                 </div>
 
                 <div class="form-group">
                     <label for="price">Price (R)</label>
-                    <input
-                        type="number"
-                        id="price"
-                        name="price"
-                        placeholder="Enter price"
-                        min="0"
-                        step="0.01"
-                        required>
+                    <input type="number" id="price" name="price"
+                           placeholder="Enter price" min="0"
+                           step="0.01" required>
                 </div>
 
                 <div class="form-group">
                     <label for="category">Category</label>
-                    <select id="category" name="category" required>
+                    <select id="category" name="category_id" required>
                         <option value="">Select a category</option>
-                        <option value="Textbooks">Textbooks</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Furniture">Furniture</option>
-                        <option value="Other">Other</option>
+
+                        {% for category in categories %}
+                            <option value="{{ category.id }}">
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+
                     </select>
                 </div>
 
@@ -88,22 +91,16 @@
 
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <textarea
-                        id="description"
-                        name="description"
-                        rows="5"
-                        placeholder="Describe your item..."
-                        required></textarea>
+                    <textarea id="description" name="description"
+                              rows="5" placeholder="Describe your item..."
+                              required></textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="image">Upload Item Image</label>
-                    <input
-                        type="file"
-                        id="image"
-                        name="image"
-                        accept="image/*"
-                        required>
+                    <input type="file" id="image" name="image"
+                           accept=".jpg,.jpeg,.png,.webp" required>
+                    <small>Accepted formats: JPG, JPEG, PNG and WEBP. Maximum size: 5 MB.</small>
                 </div>
 
                 <div class="form-buttons">
@@ -118,7 +115,7 @@
     </main>
 
     <footer>
-        <p>© 2026 Campus Marketplace. All rights reserved.</p>
+        <p>&copy; 2026 Campus Marketplace. All rights reserved.</p>
     </footer>
 
 </body>
