@@ -1,4 +1,6 @@
 
+/* GENERAL STYLING */
+
 * {
     margin: 0;
     padding: 0;
@@ -14,6 +16,7 @@ body {
 h1, h2, h3, h4 {
     font-family: 'Fredoka', sans-serif;
 }
+
 
 /* HEADER */
 
@@ -74,6 +77,7 @@ header nav a.active {
     flex-shrink: 0;
 }
 
+
 /* BUTTONS */
 
 .btn {
@@ -92,6 +96,7 @@ header nav a.active {
     background-color: #C96100;
 }
 
+
 /* INTRODUCTION */
 
 .intro {
@@ -108,6 +113,7 @@ header nav a.active {
     font-size: 18px;
     color: #666666;
 }
+
 
 /* HERO BANNER */
 
@@ -164,6 +170,7 @@ header nav a.active {
     text-decoration: none;
 }
 
+
 /* CATEGORY SECTION */
 
 .categories-section {
@@ -185,13 +192,15 @@ header nav a.active {
     margin-bottom: 30px;
 }
 
+
 /* CATEGORY GRID */
 
 .category-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 20px;
 }
+
 
 /* CATEGORY CARDS */
 
@@ -200,12 +209,12 @@ header nav a.active {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
-    padding: 25px 20px;
+    min-height: 185px;
+    padding: 20px 18px;
     background-color: #FFFFFF;
     border: 1px solid #F0D8BE;
-    border-top: 5px solid #E47200;
-    border-radius: 14px;
+    border-top: 4px solid #E47200;
+    border-radius: 12px;
     text-decoration: none;
     color: #333333;
     box-shadow: 0 4px 12px rgba(100, 55, 15, 0.08);
@@ -215,34 +224,30 @@ header nav a.active {
 }
 
 .category-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 10px 22px rgba(100, 55, 15, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(100, 55, 15, 0.15);
     background-color: #FFF8F0;
 }
 
-.category-icon {
-    font-size: 40px;
-    margin-bottom: 12px;
-}
-
 .category-card h3 {
-    font-size: 22px;
-    color: #E47200;
-    margin-bottom: 10px;
+    font-size: 20px;
+    color: #333333;
+    margin-bottom: 8px;
 }
 
 .category-card p {
-    font-size: 14px;
-    color: #666666;
-    line-height: 1.6;
-    margin-bottom: 15px;
+    font-size: 13px;
+    color: #333333;
+    line-height: 1.5;
+    margin-bottom: 12px;
 }
 
 .category-link {
-    color: #C96100;
-    font-size: 14px;
+    color: #333333;
+    font-size: 13px;
     font-weight: 800;
 }
+
 
 /* RECENT LISTINGS */
 
@@ -296,6 +301,7 @@ header nav a.active {
     padding: 25px;
 }
 
+
 /* FOOTER */
 
 footer {
@@ -306,6 +312,7 @@ footer {
     text-align: center;
     font-size: 14px;
 }
+
 
 /* TABLET */
 
@@ -325,6 +332,7 @@ footer {
     .header-buttons {
         justify-content: center;
     }
+
 }
 
 @media (max-width: 900px) {
@@ -332,7 +340,9 @@ footer {
     .category-container {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
+
 
 /* MOBILE */
 
@@ -384,4 +394,5 @@ footer {
     .recent-listings {
         padding: 25px 15px;
     }
+
 }

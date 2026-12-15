@@ -40,8 +40,11 @@
 
         <!-- INTRODUCTION -->
         <section class="intro">
+
             <h2>Find what you need. Sell what you don't.</h2>
+
             <p>Buy, sell and swap with students on your campus.</p>
+
         </section>
 
 
@@ -53,6 +56,7 @@
             <p>Discover affordable second-hand items from fellow students.</p>
 
             <form class="search-bar" action="/browse" method="GET">
+
                 <input
                     type="text"
                     name="search"
@@ -60,6 +64,7 @@
                 >
 
                 <button type="submit">Search</button>
+
             </form>
 
             <a href="/browse" class="btn btn-browse">Browse Items</a>
@@ -80,45 +85,68 @@
             <div class="category-container">
 
                 <a href="/browse?category=Textbooks" class="category-card">
-                    <span class="category-icon">📚</span>
+
                     <h3>Textbooks</h3>
+
                     <p>Books and study materials for your studies.</p>
+
                     <span class="category-link">Explore Category →</span>
+
                 </a>
+
 
                 <a href="/browse?category=Electronics" class="category-card">
-                    <span class="category-icon">💻</span>
+
                     <h3>Electronics</h3>
+
                     <p>Devices, gadgets and electronic accessories.</p>
+
                     <span class="category-link">Explore Category →</span>
+
                 </a>
+
 
                 <a href="/browse?category=Furniture" class="category-card">
-                    <span class="category-icon">🪑</span>
+
                     <h3>Furniture</h3>
+
                     <p>Furniture and useful items for your room.</p>
+
                     <span class="category-link">Explore Category →</span>
+
                 </a>
+
 
                 <a href="/browse?category=Clothing" class="category-card">
-                    <span class="category-icon">👕</span>
+
                     <h3>Clothing</h3>
+
                     <p>Clothes, shoes and student accessories.</p>
+
                     <span class="category-link">Explore Category →</span>
+
                 </a>
+
 
                 <a href="/browse?category=Stationery" class="category-card">
-                    <span class="category-icon">✏️</span>
+
                     <h3>Stationery</h3>
+
                     <p>Pens, pencils, notebooks and study supplies.</p>
+
                     <span class="category-link">Explore Category →</span>
+
                 </a>
 
+
                 <a href="/browse?category=Other" class="category-card">
-                    <span class="category-icon">🎁</span>
+
                     <h3>Other</h3>
+
                     <p>Discover other useful products and accessories.</p>
+
                     <span class="category-link">Explore Category →</span>
+
                 </a>
 
             </div>
@@ -140,10 +168,12 @@
                         <div class="product-card">
 
                             {% if listing.image %}
+
                                 <img
                                     src="{{ url_for('static', filename='uploads/' + listing.image) }}"
                                     alt="{{ listing.title }}"
                                 >
+
                             {% endif %}
 
                             <h3>{{ listing.title }}</h3>
@@ -173,9 +203,13 @@
 
     <!-- FOOTER -->
     <footer>
+
         <div class="footer-bottom">
+
             <p>&copy; 2026 Campus Marketplace. All rights reserved.</p>
+
         </div>
+
     </footer>
 
 </body>
