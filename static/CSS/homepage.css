@@ -15,8 +15,10 @@ h1, h2, h3, h4 {
     font-family: 'Fredoka', sans-serif;
 }
 
+/* HEADER */
+
 header {
-    min-height: 160px;
+    min-height: 130px;
     padding: 10px 35px;
     display: flex;
     justify-content: space-between;
@@ -34,8 +36,8 @@ header {
 }
 
 .logo img {
-    width: 140px;
-    height: 140px;
+    width: 110px;
+    height: 110px;
     object-fit: contain;
 }
 
@@ -72,6 +74,8 @@ header nav a.active {
     flex-shrink: 0;
 }
 
+/* BUTTONS */
+
 .btn {
     display: inline-block;
     background-color: #E47200;
@@ -88,6 +92,8 @@ header nav a.active {
     background-color: #C96100;
 }
 
+/* INTRODUCTION */
+
 .intro {
     text-align: center;
     padding: 50px 20px 25px;
@@ -103,12 +109,14 @@ header nav a.active {
     color: #666666;
 }
 
+/* HERO BANNER */
+
 .hero-banner {
     background-color: #FFFFFF;
     text-align: center;
     padding: 60px 20px;
     margin: 20px 40px;
-    border-radius: 12px;
+    border-radius: 15px;
 }
 
 .hero-banner h2 {
@@ -135,6 +143,7 @@ header nav a.active {
     border: 1px solid #DDDDDD;
     border-radius: 8px;
     font-size: 14px;
+    outline-color: #E47200;
 }
 
 .search-bar button {
@@ -151,45 +160,91 @@ header nav a.active {
     background-color: #C96100;
 }
 
-.categories {
-    padding: 40px;
+.btn-browse {
+    text-decoration: none;
+}
+
+/* CATEGORY SECTION */
+
+.categories-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
     text-align: center;
 }
 
-.categories h2 {
+.categories-section h2 {
     font-size: 30px;
-    margin-bottom: 25px;
+    color: #333333;
+    margin-bottom: 10px;
 }
+
+.category-intro {
+    color: #777777;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* CATEGORY GRID */
 
 .category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* CATEGORY CARDS */
+
+.category-card {
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.item1,
-.item2,
-.item3 {
+    min-height: 220px;
+    padding: 25px 20px;
     background-color: #FFFFFF;
-    padding: 30px;
-    width: 220px;
-    border-radius: 10px;
     border: 1px solid #F0D8BE;
+    border-top: 5px solid #E47200;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #333333;
+    box-shadow: 0 4px 12px rgba(100, 55, 15, 0.08);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease;
 }
 
-.item1 h3,
-.item2 h3,
-.item3 h3 {
+.category-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 22px rgba(100, 55, 15, 0.15);
+    background-color: #FFF8F0;
+}
+
+.category-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.category-card h3 {
+    font-size: 22px;
+    color: #E47200;
     margin-bottom: 10px;
-    font-size: 21px;
 }
 
-.item1 p,
-.item2 p,
-.item3 p {
+.category-card p {
+    font-size: 14px;
     color: #666666;
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
+
+.category-link {
+    color: #C96100;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* RECENT LISTINGS */
 
 .recent-listings {
     padding: 40px;
@@ -241,6 +296,8 @@ header nav a.active {
     padding: 25px;
 }
 
+/* FOOTER */
+
 footer {
     background-color: #C57000;
     color: #FFFFFF;
@@ -250,16 +307,14 @@ footer {
     font-size: 14px;
 }
 
+/* TABLET */
+
 @media (max-width: 1150px) {
+
     header {
         flex-direction: column;
         padding: 15px;
         gap: 15px;
-    }
-
-    .logo img {
-        width: 110px;
-        height: 110px;
     }
 
     header nav {
@@ -272,7 +327,17 @@ footer {
     }
 }
 
+@media (max-width: 900px) {
+
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+
 @media (max-width: 600px) {
+
     .logo img {
         width: 90px;
         height: 90px;
@@ -296,6 +361,7 @@ footer {
 
     .hero-banner {
         margin: 20px;
+        padding: 40px 15px;
     }
 
     .search-bar {
@@ -307,7 +373,14 @@ footer {
         width: 100%;
     }
 
-    .categories,
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-section {
+        width: 90%;
+    }
+
     .recent-listings {
         padding: 25px 15px;
     }

@@ -38,11 +38,14 @@
 
     <main>
 
+        <!-- INTRODUCTION -->
         <section class="intro">
             <h2>Find what you need. Sell what you don't.</h2>
             <p>Buy, sell and swap with students on your campus.</p>
         </section>
 
+
+        <!-- HERO BANNER -->
         <section class="hero-banner">
 
             <h2>Your Campus Marketplace, All in One Place</h2>
@@ -50,7 +53,12 @@
             <p>Discover affordable second-hand items from fellow students.</p>
 
             <form class="search-bar" action="/browse" method="GET">
-                <input type="text" name="search" placeholder="Search for textbooks, electronics, furniture...">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search for textbooks, electronics, furniture..."
+                >
+
                 <button type="submit">Search</button>
             </form>
 
@@ -58,31 +66,67 @@
 
         </section>
 
-        <section class="categories">
+
+        <!-- CATEGORIES -->
+        <section class="categories-section">
 
             <h2>Browse by Category</h2>
 
+            <p class="category-intro">
+                Find exactly what you are looking for.
+                Explore our different product categories.
+            </p>
+
             <div class="category-container">
 
-                <div class="item1">
+                <a href="/browse?category=Textbooks" class="category-card">
+                    <span class="category-icon">📚</span>
                     <h3>Textbooks</h3>
-                    <p>Books and study materials</p>
-                </div>
+                    <p>Books and study materials for your studies.</p>
+                    <span class="category-link">Explore Category →</span>
+                </a>
 
-                <div class="item2">
+                <a href="/browse?category=Electronics" class="category-card">
+                    <span class="category-icon">💻</span>
                     <h3>Electronics</h3>
-                    <p>Devices and accessories</p>
-                </div>
+                    <p>Devices, gadgets and electronic accessories.</p>
+                    <span class="category-link">Explore Category →</span>
+                </a>
 
-                <div class="item3">
+                <a href="/browse?category=Furniture" class="category-card">
+                    <span class="category-icon">🪑</span>
                     <h3>Furniture</h3>
-                    <p>Room and home items</p>
-                </div>
+                    <p>Furniture and useful items for your room.</p>
+                    <span class="category-link">Explore Category →</span>
+                </a>
+
+                <a href="/browse?category=Clothing" class="category-card">
+                    <span class="category-icon">👕</span>
+                    <h3>Clothing</h3>
+                    <p>Clothes, shoes and student accessories.</p>
+                    <span class="category-link">Explore Category →</span>
+                </a>
+
+                <a href="/browse?category=Stationery" class="category-card">
+                    <span class="category-icon">✏️</span>
+                    <h3>Stationery</h3>
+                    <p>Pens, pencils, notebooks and study supplies.</p>
+                    <span class="category-link">Explore Category →</span>
+                </a>
+
+                <a href="/browse?category=Other" class="category-card">
+                    <span class="category-icon">🎁</span>
+                    <h3>Other</h3>
+                    <p>Discover other useful products and accessories.</p>
+                    <span class="category-link">Explore Category →</span>
+                </a>
 
             </div>
 
         </section>
 
+
+        <!-- RECENT LISTINGS -->
         <section class="recent-listings">
 
             <h2>Recently Added Listings</h2>
@@ -100,15 +144,13 @@
                                     src="{{ url_for('static', filename='uploads/' + listing.image) }}"
                                     alt="{{ listing.title }}"
                                 >
-                            {% else %}
-                                <p>No image available</p>
                             {% endif %}
 
                             <h3>{{ listing.title }}</h3>
 
                             <p>R{{ listing.price }}</p>
 
-                            <p>{{ listing.category or 'Other' }}</p>
+                            <p>{{ listing.category }}</p>
 
                         </div>
 
@@ -128,6 +170,8 @@
 
     </main>
 
+
+    <!-- FOOTER -->
     <footer>
         <div class="footer-bottom">
             <p>&copy; 2026 Campus Marketplace. All rights reserved.</p>

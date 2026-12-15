@@ -49,4 +49,3 @@ else:
 
         if connection and connection.is_connected():
             connection.close()
-
